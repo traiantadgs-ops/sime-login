@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SIME | Autentificare</title>
+  <style>
+    :root {
+      --sime-primary: #1e40af;
+      --sime-primary-dark: #1e3a8a;
+      --sime-btn-blue: #308acf;
+      --sime-text: #0f172a;
+      --sime-text-muted: #64748b;
+      --sime-text-soft: #94a3b8;
+      --sime-border: #e2e8f0;
+      --sime-border-in: #cbd5e1;
+      --sime-input-bg: #f8fafc;
+      --sime-section-bg: #f8fafc;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 1rem;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: linear-gradient(135deg, #e9eef7 0%, #f1f4fa 50%, #eef2f7 100%);
+      color: var(--sime-text);
+    }
+
+    .login-wrapper {
+      width: 100%;
+      max-width: 400px;
+    }
+
+    .login-card {
+      background: #ffffff;
+      border-radius: 14px 14px 0 0;
+      overflow: hidden;
+      position: relative;
+      box-shadow:
+        -10px 0 30px -10px rgba(15, 23, 42, 0.08),
+        10px 0 30px -10px rgba(15, 23, 42, 0.08),
+        0 -2px 8px -4px rgba(15, 23, 42, 0.04);
+    }
+
+    .login-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, #1e3a8a 0%, #3b82f6 50%, #60a5fa 100%);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      padding: 2rem 2.25rem 1.5rem;
+      border-bottom: 1px solid var(--sime-border);
+    }
+
+    .logo-text {
+      font-size: 38px;
+      font-weight: 700;
+      color: var(--sime-primary);
+      letter-spacing: -0.03em;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+
+    .header-info {
+      padding-left: 1.5rem;
+      border-left: 1px solid var(--sime-border-in);
+    }
+
+    .header-title {
+      font-size: 20px;
+      font-weight: 500;
+      color: var(--sime-primary);
+      line-height: 1.3;
+    }
+
+    .header-subtitle {
+      font-size: 12px;
+      font-weight: 400;
+      color: var(--sime-text-muted);
+      margin-top: 4px;
+      line-height: 1.5;
+    }
+
+    .card-body {
+      padding: 1.75rem 3rem 2rem;
+    }
+
+    .form-group {
+      margin-bottom: 1.25rem;
+    }
+
+    .form-group.password-group {
+      margin-bottom: 1.5rem;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 11px;
+      font-weight: 600;
+      color: #334155;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .input-wrapper {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .input-icon {
+      position: absolute;
+      left: 12px;
+      width: 18px;
+      height: 18px;
+      pointer-events: none;
+    }
+
+    .form-input {
+      width: 100%;
+      height: 40px;
+      padding: 0 14px 0 40px;
+      border: 1px solid var(--sime-border-in);
+      border-radius: 5px;
+      background: var(--sime-input-bg);
+      font-size: 14px;
+      color: var(--sime-text);
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.15s, box-shadow 0.15s, background-color 0.15s;
+    }
+
+    .form-input::placeholder {
+      font-variant: small-caps;
+      color: var(--sime-text-soft);
+    }
+
+    .form-input:focus {
+      border-color: var(--sime-primary);
+      background: #ffffff;
+      box-shadow: 0 0 0 3px rgba(30, 64, 175, 0.12);
+    }
+
+    .password-input {
+      padding-right: 40px;
+    }
+
+    .toggle-pwd {
+      position: absolute;
+      right: 12px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--sime-text-soft);
+      opacity: 0.8;
+    }
+
+    .toggle-pwd:hover {
+      opacity: 1;
+      color: var(--sime-primary);
+    }
+
+    .btn-primary {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      height: 44px;
+      background: var(--sime-btn-blue);
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      cursor: pointer;
+      font-family: inherit;
+      margin-top: 1rem;
+      transition: background-color 0.15s;
+    }
+
+    .btn-primary:hover {
+      background: var(--sime-primary-dark);
+    }
+
+    .card-footer {
+      background: var(--sime-section-bg);
+      border-top: 1px solid var(--sime-border);
+      border-radius: 0 0 14px 14px;
+      padding: 0.875rem 0 1.125rem;
+      text-align: center;
+      box-shadow:
+        -10px 0 30px -10px rgba(15, 23, 42, 0.08),
+        10px 0 30px -10px rgba(15, 23, 42, 0.08),
+        0 10px 30px -5px rgba(15, 23, 42, 0.08);
+    }
+
+    .btn-cancel {
+      background: transparent;
+      border: none;
+      color: var(--sime-text-muted);
+      font-size: 13px;
+      font-weight: 500;
+      font-family: inherit;
+      cursor: pointer;
+      padding: 0.5rem 1rem;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .btn-cancel:hover {
+      color: var(--sime-primary);
+    }
+
+    .btn-cancel::after {
+      content: " ›";
+      margin-left: 4px;
+      font-size: 16px;
+    }
+
+    .ministry-caption {
+      margin-top: 0.75rem;
+      font-size: 11px;
+      color: var(--sime-text-soft);
+      text-align: center;
+    }
+
+    .alert-box {
+      display: none;
+      margin-top: 1rem;
+      padding: 12px 16px;
+      border-radius: 8px;
+      background: #fff7ed;
+      border: 1px solid #fdba74;
+      color: #9a3412;
+      font-size: 12px;
+      font-weight: 500;
+      text-align: center;
+    }
+
+    @media (max-width: 480px) {
+      .card-header {
+        padding: 1.5rem 1.25rem 1rem;
+        gap: 0.875rem;
+      }
+      .logo-text {
+        font-size: 28px;
+      }
+      .header-info {
+        padding-left: 0.875rem;
+      }
+      .header-title {
+        font-size: 17px;
+      }
+      .card-body {
+        padding: 1.25rem 1.75rem 1.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="login-wrapper">
+    <div class="login-card">
+      <div class="card-header">
+        <div class="logo-text">SIME</div>
+        <div class="header-info">
+          <h2 class="header-title">Autentificare</h2>
+          <p class="header-subtitle">Sistemul Informațional de Management în Educație</p>
+        </div>
+      </div>
+
+      <div class="card-body">
+        <form id="loginForm">
+          <div class="form-group">
+            <label class="form-label" for="username">Utilizator</label>
+            <div class="input-wrapper">
+              <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="7" r="4"/>
+                <path d="M5.5 21a7 7 0 0 1 13 0"/>
+              </svg>
+              <input class="form-input" id="username" name="username" type="text" placeholder="nume de utilizator" required>
+            </div>
+          </div>
+
+          <div class="form-group password-group">
+            <label class="form-label" for="password">Parolă</label>
+            <div class="input-wrapper">
+              <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="4" y="11" width="16" height="10" rx="2"/>
+                <path d="M8 11V7a4 4 0 0 1 8 0v4"/>
+              </svg>
+              <input class="form-input password-input" id="password" name="password" type="password" placeholder="Parola" required>
+              <button type="button" class="toggle-pwd" id="togglePwd" title="Afișează parola">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                  <circle cx="12" cy="12" r="3"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <button class="btn-primary" type="submit">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="4" y="11" width="16" height="10" rx="2"/>
+              <path d="M8 11V7a4 4 0 0 1 8 0v4"/>
+            </svg>
+            Autentificare
+          </button>
+
+          <div class="alert-box" id="demoAlert">
+            Numele sau parola greșită!
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div class="card-footer">
+      <button class="btn-cancel" type="button" onclick="document.getElementById('loginForm').reset(); document.getElementById('demoAlert').style.display = 'none';">Renunță</button>
+    </div>
+
+    <div class="ministry-caption">
+      Ministerul Educației și Cercetării al Republicii Moldova
+    </div>
+  </div>
+
+  <script>
+    const pwdInput = document.getElementById('password');
+    const toggleBtn = document.getElementById('togglePwd');
+    const alertBox = document.getElementById('demoAlert');
+
+    toggleBtn.addEventListener('click', () => {
+      const isPassword = pwdInput.type === 'password';
+      pwdInput.type = isPassword ? 'text' : 'password';
+      toggleBtn.style.color = isPassword ? '#1e40af' : '#94a3b8';
+    });
+
+    document.getElementById('loginForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      alertBox.style.display = 'block';
+    });
+  </script>
+
+</body>
+</html>
